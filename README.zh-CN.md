@@ -1,6 +1,6 @@
 # NeuralScope 网页版
 
-[English](README.md)
+[在线体验](https://naruto774.github.io/NeuralScope/) · [English](README.md)
 
 拖入一个 ONNX 文件，查看三维网络结构、导读、执行顺序和真实张量。网页在浏览器中解析模型，推理由独立的 Web Worker 运行。无需 Python 后端、账号或 AI 接口。模型和输入文件留在浏览器内存中。首次推理会从本站加载约 15 MB 的 WASM 运行库。
 

@@ -1,6 +1,6 @@
 # NeuralScope
 
-[中文说明](README.zh-CN.md)
+[Open NeuralScope](https://naruto774.github.io/NeuralScope/) · [中文说明](README.zh-CN.md)
 
 Explore ONNX graphs in 3D. Follow a tensor through a branch, expand a repeated block, and compare intermediate activations using the same input. The current interface is in Simplified Chinese.
 
