@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+*.npz
+*.bin
+*.onnx
+!tests/anonymous.onnx
+.env*
+.DS_Store
