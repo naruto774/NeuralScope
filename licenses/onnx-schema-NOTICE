@@ -1,0 +1,5 @@
+ONNX schema from ONNX 1.23.2 (onnx/onnx-ml.proto).
+Source: https://github.com/onnx/onnx/tree/v1.23.2/onnx
+SPDX-License-Identifier: Apache-2.0
+Converted to JavaScript reflection data using protobufjs.parse(source).root.toJSON().
+The distribution includes only the ONNX schema, not the Python wheel or its compiled libraries.

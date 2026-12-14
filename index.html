@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; img-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>NeuralScope · ONNX</title>
+    <script type="module" crossorigin src="./assets/index-DiEQq89w.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CYK5KflF.css">
+  </head>
+  <body>
+    <header>
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <path fill="#6357ee" d="M1 24l17-9 17 9-17 10Z" />
+        <path fill="#9681ff" d="M1 17l17-9 17 9-17 10Z" />
+        <path fill="#d4cbff" d="M1 10l17-9 17 9-17 10Z" /></svg
+      ><b>NeuralScope</b><span id="filename">本地模型</span><i></i><button id="choose">导入 ONNX</button
+      ><input type="file" id="file" accept=".onnx" hidden /><button class="primary" id="settings" disabled>
+        输入与推理
+      </button>
+    </header>
+    <div id="digest" hidden></div>
+    <main>
+      <section id="stage">
+        <div id="view">
+          <svg id="lines"></svg><canvas id="gl"></canvas>
+          <div id="labels"></div>
+        </div>
+        <div id="tensorStage" hidden></div>
+        <div class="bar">
+          <div id="views" hidden>
+            <button data-view="architecture" title="查看模块和分支">架构</button
+            ><button data-view="execution">执行</button><button data-view="operators">算子</button
+            ><button data-view="tensor">张量</button><button data-view="guide">导读</button>
+          </div>
+          <button id="home" hidden>返回</button><strong id="crumb"></strong><button id="prevPg">‹</button
+          ><button id="nextPg">›</button><i></i><button id="repeatToggle" hidden>折叠重复</button
+          ><button id="fold" hidden>GELU</button><button id="links">全部连线</button
+          ><button id="flat">正视图</button><button id="reset">重置视角</button>
+        </div>
+        <div class="intro" id="intro">
+          <svg class="networkArt" viewBox="0 0 600 214" aria-hidden="true">
+            <defs>
+              <linearGradient id="sheet" x2=".9" y2="1">
+                <stop stop-color="white" stop-opacity=".95" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".12" />
+              </linearGradient>
+              <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="7" height="7" rx="1.5" fill="#fff" opacity=".54" />
+              </pattern>
+              <g id="slice" transform="matrix(.79 .37 0 1 -32 -72)" stroke="currentColor">
+                <rect x="5" y="-3" width="80" height="114" rx="7" fill="currentColor" opacity=".83" />
+                <rect width="80" height="114" rx="7" fill="url(#sheet)" />
+                <rect x="6" y="8" width="68" height="98" fill="url(#cells)" stroke="none" />
+              </g>
+              <g id="beam" fill="none" stroke-width="1.7">
+                <path d="M10 110H590" />
+                <path
+                  d="M44 110C115 110 96 49 207 49H385C461 49 459 110 552 110M44 110C115 110 96 171 207 171H385C461 171 459 110 552 110"
+                />
+              </g>
+              <linearGradient id="ray">
+                <stop stop-color="#5696fc" stop-opacity="0" />
+                <stop offset=".27" stop-color="#608cf4" />
+                <stop offset=".55" stop-color="#8357f7" />
+                <stop offset=".78" stop-color="#17b8b2" />
+                <stop offset="1" stop-color="#26baaa" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <use href="#beam" stroke="url(#ray)" opacity=".65" />
+            <g fill="#5686f5">
+              <circle cx="72" cy="110" r="4" />
+              <circle cx="184" cy="49" r="3.4" />
+              <circle cx="205" cy="171" r="3.4" />
+            </g>
+            <g fill="#22b4ac">
+              <circle cx="514" cy="110" r="4" />
+              <circle cx="387" cy="171" r="3" />
+              <circle cx="410" cy="49" r="3" />
+            </g>
+            <use href="#slice" transform="translate(145 110) scale(.7)" color="#5184fe" />
+            <g color="#7653f0">
+              <use href="#slice" x="354" y="110" />
+              <use href="#slice" x="326" y="110" />
+              <use href="#slice" x="298" y="110" />
+              <use href="#slice" x="270" y="110" />
+              <use href="#slice" x="242" y="110" />
+            </g>
+            <use href="#slice" transform="translate(456 110) scale(.7)" color="#1eb6b0" />
+          </svg>
+          <h1>探索你的神经网络</h1>
+          <p>拖入 ONNX 文件，查看三维结构、数据流与张量变化</p>
+          <button class="primary" id="start">选择 ONNX 文件</button>
+          <small>浏览器本地处理，模型不会上传　·　请仅打开可信的单文件模型</small>
+        </div>
+        <div id="journey" hidden></div>
+        <div id="note" role="status"></div>
+        <div class="bottom">
+          <span id="meta"></span><i></i>
+          <div class="zoomBox">
+            <button id="minus" aria-label="缩小">−</button><span id="scale">100%</span
+            ><button id="plus" aria-label="放大">＋</button>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="searchBox">
+          <input
+            id="search"
+            aria-label="搜索算子或张量"
+            placeholder="查找算子或张量名称"
+            autocomplete="off"
+          />
+        </div>
+        <div id="matches"></div>
+        <div id="panels" hidden>
+          <button data-tab="reading">解读</button><button data-tab="summary">概览</button
+          ><button data-tab="node">节点</button><button data-tab="performance">性能</button>
+        </div>
+        <div id="reading" hidden></div>
+        <div id="summary" hidden></div>
+        <div id="performance" hidden></div>
+        <div id="info">
+          <h2>张量检查器</h2>
+          <p>模型仅在本机处理。单击查看输出，双击展开分组。拖动旋转，Shift 拖动平移，滚轮缩放。</p>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <button id="before" aria-label="上一步"></button
+      ><button class="primary" id="play" aria-label="播放"></button
+      ><button id="after" aria-label="下一步"></button><strong id="step">拓扑回放</strong
+      ><input id="time" aria-label="播放进度" type="range" min="0" value="0" /><span id="counter"></span
+      ><select id="rate" aria-label="播放速度">
+        <option>0.5×</option>
+        <option selected>1×</option>
+        <option>2×</option>
+        <option>4×</option>
+      </select>
+    </footer>
+    <dialog id="config">
+      <form id="form">
+        <div class="row">
+          <h2>推理输入</h2>
+          <i></i><button type="button" id="cancel">✕</button>
+        </div>
+        <p>
+          使用浏览器单线程 WebAssembly 推理。选择 NPZ
+          可使用自己的输入，键名需对应模型输入。否则按下方配置生成。动态轴可单独设置，时间轴默认 32。NPZ
+          覆盖对应输入的数值和维度。
+        </p>
+        <input type="file" id="npz" accept=".npz" />
+        <div id="fields"></div>
+        <p id="problem" role="alert"></p>
+        <button type="button" id="readOnly">仅阅读结构</button>
+        <button class="primary" id="run">运行并采集中间张量</button>
+      </form>
+    </dialog>
+  </body>
+</html>
